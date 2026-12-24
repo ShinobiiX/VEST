@@ -1,0 +1,1075 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VEST — Vinci&#39;s Estate | The Architecture of Ownership</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-black': '#050A14',
+        'deep-navy': '#0B1730',
+        'midnight-blue': '#10264A',
+        'royal-blue': '#123B70',
+        'electric-blue': '#0878F9',
+        'neon-blue': '#00B7FF',
+        'ice-white': '#F5F8FF',
+        'muted-blue-grey': '#8294AF',
+        'surface': '#050A14',
+        'surface-container-low': '#0B1730',
+        'surface-container': '#10264A',
+        'surface-container-high': '#123B70',
+        'on-surface': '#F5F8FF',
+        'on-surface-variant': '#A0ABCB',
+        'primary': '#005BC0',
+        'on-primary': '#F5F8FF',
+        'primary-container': '#002E69',
+        'on-primary-container': '#D8E2FF',
+        'secondary': '#00B7FF',
+        'on-secondary': '#050A14',
+        'outline': '#3B4662',
+        'outline-variant': '#25304A',
+        'error': '#FF5449',
+        'on-error': '#050A14',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-lg': '112px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'panel-reveal': '420ms',
+        'structural-shift': '650ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-reveal': '0ms',
+        'structural-shift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'structural-shift': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(37, 48, 74, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 48, 74, 0.35) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-electric-blue selection:text-on-surface">
+  <div class="min-h-[1024px] flex flex-col relative overflow-x-clip" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- FIXED ARCHITECTURAL NAVIGATION -->
+    <header id="top-nav" class="fixed top-0 left-0 right-0 z-50 bg-surface/95 border-b border-outline-variant transition-colors duration-state-change">
+      <div class="max-w-7xl mx-auto px-gutter-xl h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="#hero" class="flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-blue rounded-sm px-gutter-xs py-gutter-xs">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="text-neon-blue">
+            <path d="M4 6L16 26L28 6" stroke="currentColor" stroke-width="2"></path>
+            <path d="M10 6L16 16L22 6" stroke="#F5F8FF" stroke-width="1.5"></path>
+            <line x1="2" y1="26" x2="30" y2="26" stroke="#3B4662" stroke-width="1"></line>
+          </svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-widest">VEST</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="flex items-center gap-gutter-xl">
+          <a href="#about" class="font-mono text-mono-sm text-on-surface-variant hover:text-neon-blue transition-colors duration-state-change py-gutter-xs border-b border-transparent hover:border-neon-blue">
+            <span data-design-text-token="mono-sm">ABOUT</span>
+          </a>
+          <a href="#ecosystem" class="font-mono text-mono-sm text-on-surface-variant hover:text-neon-blue transition-colors duration-state-change py-gutter-xs border-b border-transparent hover:border-neon-blue">
+            <span data-design-text-token="mono-sm">ECOSYSTEM</span>
+          </a>
+          <a href="#marketplace" class="font-mono text-mono-sm text-on-surface-variant hover:text-neon-blue transition-colors duration-state-change py-gutter-xs border-b border-transparent hover:border-neon-blue">
+            <span data-design-text-token="mono-sm">MARKETPLACE</span>
+          </a>
+          <a href="#tokenomics" class="font-mono text-mono-sm text-on-surface-variant hover:text-neon-blue transition-colors duration-state-change py-gutter-xs border-b border-transparent hover:border-neon-blue">
+            <span data-design-text-token="mono-sm">TOKENOMICS</span>
+          </a>
+          <a href="#roadmap" class="font-mono text-mono-sm text-on-surface-variant hover:text-neon-blue transition-colors duration-state-change py-gutter-xs border-b border-transparent hover:border-neon-blue">
+            <span data-design-text-token="mono-sm">ROADMAP</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-primary text-on-primary border border-electric-blue hover:bg-electric-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-blue">
+            <span data-design-text-token="label-md" class="font-mono text-label-md uppercase">Contact</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 pt-20">
+
+      <!-- 01. HERO SECTION — THE BUILDING THAT DEFINES VEST -->
+      <section id="hero" class="relative min-h-[1024px] flex flex-col justify-between border-b border-outline-variant blueprint-grid overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <!-- Background Monumental Architecture -->
+        <div class="absolute inset-0 z-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD4YM9TP2MXiRWzmAf9rcu94LhowBBuk93F9ztrX_8VuVK0NSxcOIRStuWFNdvHczn_-Ric0Jdjpn0AKLH9JQsXAcDv0qlYkDytP5qJGaGOWfKv-Wa2ACFHpEFdESDVHVBg29LrJy5XYFysR1wvBFhbxP3USHsEupZM6NUl2-43yuJBd1BS2CYf281Em_ZbBgkJQ72i6XJ0bXTJLynHNGOkfqPHzZF_Gh5NbuezhJ8RtdLm5lEhUh2CxYcCifLV" alt="Monumental futuristic VEST architectural structure suspended in a dark obsidian digital environment with neon-blue illuminated edges" class="w-full h-full object-cover object-center opacity-75 transition-transform duration-structural-shift ease-structural-shift" id="hero-structure-img">
+          <div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/80 to-surface/30"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-surface/60"></div>
+        </div>
+
+        <!-- Architectural Coordinate Markers -->
+        <div class="relative z-10 max-w-7xl w-full mx-auto px-gutter-xl pt-gutter-xl flex items-center justify-between">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-2 h-2 rounded-full bg-neon-blue"></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue uppercase">VINCI&#39;S ESTATE // ARCHITECTURE OF OWNERSHIP</span>
+          </div>
+          <div class="flex items-center gap-gutter-lg">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">ELEV. +428.0M</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">GRID 12 // RWA-01</span>
+          </div>
+        </div>
+
+        <!-- Asymmetrical Hero Typography & Interactive 3D Assembly Preview Control -->
+        <div class="relative z-10 max-w-7xl w-full mx-auto px-gutter-xl py-section-sm grid grid-cols-12 gap-gutter-xl items-end">
+          <div class="col-span-8 flex flex-col gap-gutter-lg">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-neon-blue uppercase tracking-widest">00 // MONOLITH INITIATION</span>
+            <h1 data-design-text-token="display-xl" class="font-headline text-display-xl text-on-surface text-balance">
+              THE FUTURE<br>HAS AN ADDRESS.
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-xl text-pretty">
+              Bridging real-world property ownership with the power of blockchain technology.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <a href="#about" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-sm bg-primary text-on-primary border border-electric-blue hover:bg-electric-blue transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-wider">Explore VEST</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_downward</span>
+              </a>
+              <a href="#ecosystem" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-sm bg-surface-container-low text-on-surface border border-outline hover:border-neon-blue hover:text-neon-blue transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-wider">Discover the Ecosystem</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Assembly Sequence State Panel -->
+          <div class="col-span-4 bg-surface-container-low/95 border border-outline-variant rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue uppercase">3D ASSEMBLY SEQUENCE</span>
+              <span id="assembly-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">STATE 02/02</span>
+            </div>
+            <p id="assembly-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Structural frames locked. Reflective glass planes aligned with neon-blue telemetry lines across the unified monolith.
+            </p>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button type="button" id="btn-fragmented" class="px-gutter-md py-gutter-sm rounded-sm border border-outline-variant bg-surface text-on-surface-variant hover:border-neon-blue hover:text-on-surface font-mono text-mono-sm transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm">FRAGMENTED</span>
+              </button>
+              <button type="button" id="btn-assembled" class="px-gutter-md py-gutter-sm rounded-sm border border-neon-blue bg-primary-container text-on-primary-container font-mono text-mono-sm transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm">ASSEMBLED</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Telemetry Bar -->
+        <div class="relative z-10 max-w-7xl w-full mx-auto px-gutter-xl pb-gutter-lg flex items-center justify-between border-t border-outline-variant/60 pt-gutter-md">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">REAL-WORLD ASSETS // BLOCKCHAIN INFRASTRUCTURE</span>
+          <a href="#about" class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-neon-blue hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="mono-sm">SCROLL TO DESCEND</span>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">south</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 02. ABOUT VEST — EDITORIAL ARCHITECTURAL SECTION -->
+      <section id="about" class="py-section-lg border-b border-outline-variant bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-xl grid grid-cols-12 gap-gutter-xl items-start">
+          <!-- Left: Architectural Monolith Study -->
+          <div class="col-span-5 flex flex-col gap-gutter-md">
+            <div class="relative border border-outline-variant rounded-sm overflow-hidden bg-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAw54qNK6JxbZVRhToGiFdpEXP6jFwmzQko_KPqN8XaAjJ6zfjVjbWnFqukEDmnAzX_13wPRG_v-2gO3Bwm869A0010gvkMoZ0PFfvQMasFqxZmFNlaHibiNbawcUegA5fdO5KkZoqHiBdXunC_S-e1Qfm33ueJFo3WAUaQfCwvVxXmBzj6sVspzGJMpY8Cwte55lf9X5pSskHV14qg7erXmZbQazCJlYhaby12bvAJ7c221rjjlND-NqcCh027lQ" alt="Cantilevered dark glass and anodized navy architectural module with neon-blue edge illumination" class="w-full h-auto object-cover">
+              <div class="p-gutter-md border-t border-outline-variant bg-surface-container-low flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue">FIG 01 // STRUCTURAL MODULE</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">SCALE 1:250</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Editorial Narrative -->
+          <div class="col-span-7 flex flex-col gap-gutter-xl pl-gutter-xl">
+            <div class="flex flex-col gap-gutter-md">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-neon-blue uppercase">01 // ABOUT VEST</span>
+              <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface text-balance">
+                REIMAGINING THE WAY THE WORLD OWNS PROPERTY.
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                VEST (Vinci&#39;s Estate) is an architectural and technological framework designed to connect physical real-estate assets with transparent, verifiable digital ownership on blockchain infrastructure.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-lg border-t border-outline-variant pt-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue">PHYSICAL REAL ESTATE</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Grounded in tangible architectural properties, bridging traditional asset stewardship with modern digital access.
+                </p>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue">DIGITAL OWNERSHIP</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Structured digital records and ecosystem utilities engineered to make property participation borderless and verifiable.
+                </p>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue">BLOCKCHAIN INFRASTRUCTURE</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  An interconnected ledger layer designed for transparent provenance, settlement, and ecosystem coordination.
+                </p>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue">THE VEST ECOSYSTEM</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Uniting utility tokenomics, proof of ownership, wallet infrastructure, and real-world payment pathways.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. THE PROBLEM AND SOLUTION — TWO VISUAL STATES -->
+      <section id="problem-solution" class="py-section-lg border-b border-outline-variant bg-surface blueprint-grid">
+        <div class="max-w-7xl mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex items-end justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-neon-blue uppercase">02 // STRUCTURAL TRANSFORMATION</span>
+              <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface text-balance">
+                FROM FRAGMENTED LEGACY TO CONNECTED INFRASTRUCTURE.
+              </h2>
+            </div>
+            <!-- Interactive State Toggle -->
+            <div class="flex items-center gap-gutter-xs p-gutter-xs bg-surface-container-low border border-outline-variant rounded-sm">
+              <button type="button" id="state-a-btn" class="px-gutter-md py-gutter-sm rounded-sm font-mono text-mono-sm bg-surface-container text-on-surface border border-outline transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm">STATE A: TRADITIONAL</span>
+              </button>
+              <button type="button" id="state-b-btn" class="px-gutter-md py-gutter-sm rounded-sm font-mono text-mono-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm">STATE B: VEST VISION</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 gap-gutter-xl items-stretch">
+            <!-- State A Panel -->
+            <article id="panel-state-a" class="col-span-6 bg-surface-container-low border border-outline rounded-sm p-gutter-xl flex flex-col justify-between gap-gutter-lg transition-colors duration-panel-reveal">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">STATE A // TRADITIONAL PROPERTY SYSTEM</span>
+                  <span class="material-symbols-outlined text-muted-blue-grey" aria-hidden="true">grid_off</span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                  Fragmented, Opaque &amp; Geographically Siloed
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Conventional real estate relies on disconnected paper registries, multi-layered intermediaries, high capital thresholds, and slow cross-border settlement processes.
+                </p>
+              </div>
+              <!-- Fragmented Architectural SVG -->
+              <div class="border border-outline-variant bg-surface p-gutter-lg rounded-sm">
+                <svg viewBox="0 0 400 140" class="w-full h-32" aria-label="Diagram of fragmented traditional property structures">
+                  <rect x="20" y="25" width="70" height="45" fill="#10264A" stroke="#3B4662" stroke-dasharray="4 4"></rect>
+                  <rect x="135" y="65" width="85" height="50" fill="#0B1730" stroke="#3B4662" stroke-dasharray="4 4"></rect>
+                  <rect x="275" y="18" width="95" height="60" fill="#10264A" stroke="#3B4662" stroke-dasharray="4 4"></rect>
+                  <line x1="90" y1="48" x2="120" y2="48" stroke="#8294AF" stroke-width="1" stroke-dasharray="2 3"></line>
+                  <line x1="220" y1="88" x2="260" y2="50" stroke="#8294AF" stroke-width="1" stroke-dasharray="2 3"></line>
+                </svg>
+              </div>
+            </article>
+
+            <!-- State B Panel -->
+            <article id="panel-state-b" class="col-span-6 bg-surface-container border border-outline-variant rounded-sm p-gutter-xl flex flex-col justify-between gap-gutter-lg transition-colors duration-panel-reveal">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue uppercase">STATE B // VEST DIGITAL OWNERSHIP VISION</span>
+                  <span class="material-symbols-outlined text-neon-blue" aria-hidden="true">hub</span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                  Unified, Transparent &amp; Interconnected
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  VEST envisions an aligned digital ownership layer where verified property records, settlement utilities, and global participant access converge within one coherent architecture.
+                </p>
+              </div>
+              <!-- Connected Architectural SVG -->
+              <div class="border border-neon-blue/40 bg-surface p-gutter-lg rounded-sm">
+                <svg viewBox="0 0 400 140" class="w-full h-32" aria-label="Diagram of connected VEST digital ownership infrastructure">
+                  <line x1="75" y1="70" x2="200" y2="70" stroke="#00B7FF" stroke-width="1.5"></line>
+                  <line x1="200" y1="70" x2="325" y2="70" stroke="#00B7FF" stroke-width="1.5"></line>
+                  <rect x="30" y="40" width="90" height="60" fill="#123B70" stroke="#00B7FF" stroke-width="1.5"></rect>
+                  <rect x="155" y="30" width="90" height="80" fill="#002E69" stroke="#0878F9" stroke-width="2"></rect>
+                  <rect x="280" y="40" width="90" height="60" fill="#123B70" stroke="#00B7FF" stroke-width="1.5"></rect>
+                  <circle cx="200" cy="70" r="6" fill="#00B7FF"></circle>
+                </svg>
+              </div>
+            </article>
+          </div>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">
+            NOTE: STATE B REPRESENTS THE ARCHITECTURAL VISION OF THE VEST INFRASTRUCTURE ROADMAP.
+          </p>
+        </div>
+      </section>
+
+      <!-- 04. VEST ECOSYSTEM — HORIZONTAL 5-CHAMBER EXPLORATION -->
+      <section id="ecosystem" class="py-section-lg border-b border-outline-variant bg-surface-container-low overflow-hidden">
+        <div class="max-w-7xl mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex items-end justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-neon-blue uppercase">03 // HORIZONTAL ECOSYSTEM JOURNEY</span>
+              <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface">
+                FIVE CHAMBERS OF OWNERSHIP.
+              </h2>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" id="eco-prev" aria-label="Previous ecosystem chamber" class="inline-flex items-center justify-center w-11 h-11 rounded-sm bg-surface border border-outline-variant hover:border-neon-blue hover:text-neon-blue transition-colors duration-state-change">
+                <span class="material-symbols-outlined">arrow_back</span>
+              </button>
+              <button type="button" id="eco-next" aria-label="Next ecosystem chamber" class="inline-flex items-center justify-center w-11 h-11 rounded-sm bg-surface border border-outline-variant hover:border-neon-blue hover:text-neon-blue transition-colors duration-state-change">
+                <span class="material-symbols-outlined">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Chamber Tabs -->
+          <div class="grid grid-cols-5 gap-gutter-sm" role="tablist" aria-label="VEST Ecosystem Components">
+            <button type="button" role="tab" aria-selected="true" data-eco-index="0" class="eco-tab text-left p-gutter-md rounded-sm border border-neon-blue bg-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue block">01 // UTILITY</span>
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">$VEST Token</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-eco-index="1" class="eco-tab text-left p-gutter-md rounded-sm border border-outline-variant bg-surface hover:border-outline transition-colors duration-state-change">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant block">02 // STABILITY</span>
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">$VEST Stable</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-eco-index="2" class="eco-tab text-left p-gutter-md rounded-sm border border-outline-variant bg-surface hover:border-outline transition-colors duration-state-change">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant block">03 // VERIFICATION</span>
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Proof of Ownership</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-eco-index="3" class="eco-tab text-left p-gutter-md rounded-sm border border-outline-variant bg-surface hover:border-outline transition-colors duration-state-change">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant block">04 // CUSTODY</span>
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">VEST Wallet</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-eco-index="4" class="eco-tab text-left p-gutter-md rounded-sm border border-outline-variant bg-surface hover:border-outline transition-colors duration-state-change">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant block">05 // SPENDING</span>
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">VEST Card</span>
+            </button>
+          </div>
+
+          <!-- Horizontal Architectural Chamber Viewport -->
+          <div id="eco-stage" class="bg-surface border border-outline-variant rounded-sm p-gutter-xl grid grid-cols-12 gap-gutter-xl items-center min-h-80">
+            <div class="col-span-7 flex flex-col gap-gutter-md">
+              <span id="eco-tag" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue uppercase">CHAMBER 01 // UTILITY TOKEN</span>
+              <h3 id="eco-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">$VEST — Utility Token</h3>
+              <p id="eco-copy" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose">
+                The core utility asset of the Vinci&#39;s Estate ecosystem, engineered to coordinate governance participation, platform access, and ecosystem incentives across the VEST architecture.
+              </p>
+              <div class="flex items-center gap-gutter-lg pt-gutter-sm border-t border-outline-variant">
+                <span id="eco-meta-1" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">TOTAL SUPPLY: 1,000,000,000 $VEST</span>
+                <span id="eco-meta-2" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue">ROLE: ECOSYSTEM UTILITY</span>
+              </div>
+            </div>
+            <div class="col-span-5 flex items-center justify-center bg-surface-container-low border border-outline-variant rounded-sm p-gutter-xl">
+              <svg viewBox="0 0 240 180" class="w-full h-44" aria-hidden="true">
+                <polygon points="120,18 210,65 120,112 30,65" fill="#10264A" stroke="#00B7FF" stroke-width="1.5"></polygon>
+                <polygon points="120,48 210,95 120,142 30,95" fill="#0B1730" stroke="#0878F9" stroke-width="1.5"></polygon>
+                <line x1="120" y1="18" x2="120" y2="162" stroke="#00B7FF" stroke-width="1" stroke-dasharray="3 3"></line>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. MARKETPLACE EXPERIENCE — STACKED ARCHITECTURAL GALLERY -->
+      <section id="marketplace" class="py-section-lg border-b border-outline-variant bg-surface">
+        <div class="max-w-7xl mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-12 gap-gutter-xl items-end">
+            <div class="col-span-7 flex flex-col gap-gutter-sm">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-neon-blue uppercase">04 // ARCHITECTURAL GALLERY</span>
+              <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface">
+                THE PROPERTY MARKETPLACE.
+              </h2>
+            </div>
+            <div class="col-span-5 flex flex-col gap-gutter-xs border-l border-neon-blue pl-gutter-lg">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue uppercase">ILLUSTRATIVE CONCEPTS ONLY</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                The architectural visuals below are illustrative design concepts demonstrating the VEST marketplace interface. No live listings, property valuations, or investment offerings are represented.
+              </p>
+            </div>
+          </div>
+
+          <!-- Stacked / Layered Showcase Sequence -->
+          <div class="flex flex-col gap-gutter-xl">
+            <!-- Concept 01 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="grid grid-cols-12 bg-surface-container-low border border-outline-variant hover:border-neon-blue rounded-sm overflow-hidden transition-colors duration-state-change">
+              <div class="col-span-7 relative">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAahOFIMLayOx5SP7SuM9FOGtmB3FMmMyX81FCorHlTPxk_QjoHyBSVk5_7dwMUCxOzM7jnbNjo1MxGc9fUvO7osilwZDF2Hcj21F5Zdz_3ONbFR0T4fyUdUKOmI4mWvStGz2xLS7XesbHioFJx8u8tuTvu3s5zOt8d4HTrT7z4BJF09LN7FXLXO0IU16W90wAsiUb-iFtvdPCPJwqMskGHoXUaD2sFbYazTVaeiy0XpoPD1svCidryZk2Otnvln5MK" alt="Illustrative architectural concept of a cantilevered coastal cliffside residence" class="w-full h-80 object-cover">
+                <span data-design-text-token="mono-sm" class="absolute top-4 left-4 px-gutter-sm py-gutter-xs bg-surface/90 border border-outline-variant font-mono text-mono-sm text-neon-blue">ILLUSTRATIVE CONCEPT 01</span>
+              </div>
+              <div class="col-span-5 p-gutter-xl flex flex-col justify-between">
+                <div class="flex flex-col gap-gutter-sm">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">COASTAL MONOLITH // CONCEPTUAL</span>
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Cliffside Cantilever Pavilion</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    Demonstrates how architectural documentation, spatial coordinates, and digital ownership layer indicators are presented within the VEST gallery.
+                  </p>
+                </div>
+                <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue">OWNERSHIP LAYER: CONCEPT</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">STATUS: PREVIEW</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Concept 02 (Asymmetrical Reversed) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="grid grid-cols-12 bg-surface-container border border-outline-variant hover:border-neon-blue rounded-sm overflow-hidden transition-colors duration-state-change">
+              <div class="col-span-5 p-gutter-xl flex flex-col justify-between">
+                <div class="flex flex-col gap-gutter-sm">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">URBAN SKY-TOWER // CONCEPTUAL</span>
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Modular Sky-Terrace Tower</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    Illustrates multi-unit structural telemetry and layered access metadata for commercial and mixed-use architectural developments.
+                  </p>
+                </div>
+                <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue">OWNERSHIP LAYER: CONCEPT</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">STATUS: PREVIEW</span>
+                </div>
+              </div>
+              <div class="col-span-7 relative">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAgbGlkvTq5fGuPwZToCakm0Mg1BDTdOfZ-LmiMySYbBhKFg6NcB14y5Lk3H3N0jLVetknSTTNkG0zd6TIT2yzYZz5ATUQgbalKmFzvam2Bzh7q-UVJv9e5FwteQqhfNnmFariCeh80xW6vKGiQg2DqmAM_Eij_iwOLPcCgDZ5bOZc0zzo2RFhGIhU94sjPJC0Faj2qcPk9aJk589dtuyuLcVCNTiExj0DOUuCBPRGl-kFzrCZZmUFWqDNceshEqI" alt="Illustrative architectural concept of a modular urban sky-pavilion tower" class="w-full h-80 object-cover">
+                <span data-design-text-token="mono-sm" class="absolute top-4 right-4 px-gutter-sm py-gutter-xs bg-surface/90 border border-outline-variant font-mono text-mono-sm text-neon-blue">ILLUSTRATIVE CONCEPT 02</span>
+              </div>
+            </article>
+
+            <!-- Concept 03 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="grid grid-cols-12 bg-surface-container-low border border-outline-variant hover:border-neon-blue rounded-sm overflow-hidden transition-colors duration-state-change">
+              <div class="col-span-7 relative">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDvOY-IPyHZfMdOrUbOtdeSmXjcW_vL-rXcc299ozewEJ4ptLcI8tzP3beJ-bOBEve91wtwa_YagS_MwOVqOVclcfMDufQ3YvD1OXgewEcLTNNuVfn-tSteH_7MTKhz3wErOKyZZTqN36JoiRNg6yTIFRs8RZ1A5rHrVpC2Bs5I-h11-NWruhHm7u9b4hPvcCLZXDHkAZ1Rim_9i7IN5zcIllfOxZ-SckLD02X-j0dVZVNNGJxyIiUD-zydORfs82o" alt="Illustrative architectural concept of a minimalist concrete and glass water pavilion" class="w-full h-80 object-cover">
+                <span data-design-text-token="mono-sm" class="absolute top-4 left-4 px-gutter-sm py-gutter-xs bg-surface/90 border border-outline-variant font-mono text-mono-sm text-neon-blue">ILLUSTRATIVE CONCEPT 03</span>
+              </div>
+              <div class="col-span-5 p-gutter-xl flex flex-col justify-between">
+                <div class="flex flex-col gap-gutter-sm">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">HORIZON SANCTUARY // CONCEPTUAL</span>
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Reflective Water Sanctuary</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    Showcases the interface&#39;s ability to present architectural provenance, environmental context, and digital record readiness.
+                  </p>
+                </div>
+                <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue">OWNERSHIP LAYER: CONCEPT</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">STATUS: PREVIEW</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. TOKENOMICS — 1,000,000,000 $VEST & VESTING LEDGER -->
+      <section id="tokenomics" class="py-section-lg border-b border-outline-variant bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex items-end justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-neon-blue uppercase">05 // FINANCIAL ARCHITECTURE</span>
+              <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface">
+                $VEST TOKENOMICS.
+              </h2>
+            </div>
+            <div class="bg-surface border border-outline-variant rounded-sm px-gutter-lg py-gutter-md flex flex-col items-end">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">DOCUMENTED TOTAL SUPPLY</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-neon-blue tabular-nums">1,000,000,000 $VEST</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 gap-gutter-xl items-start">
+            <!-- Left: Architectural Circular Allocation Ring -->
+            <div class="col-span-5 bg-surface border border-outline-variant rounded-sm p-gutter-xl flex flex-col items-center gap-gutter-lg">
+              <svg viewBox="0 0 260 260" class="w-64 h-64" role="img" aria-label="$VEST Token Allocation Ring">
+                <circle cx="130" cy="130" r="96" fill="none" stroke="#10264A" stroke-width="28"></circle>
+                <!-- Foundation / Community 35% -->
+                <circle cx="130" cy="130" r="96" fill="none" stroke="#0878F9" stroke-width="28" stroke-dasharray="211.1 603.2" stroke-dashoffset="0" transform="rotate(-90 130 130)"></circle>
+                <!-- Founding Team 15% -->
+                <circle cx="130" cy="130" r="96" fill="none" stroke="#00B7FF" stroke-width="28" stroke-dasharray="90.5 603.2" stroke-dashoffset="-211.1" transform="rotate(-90 130 130)"></circle>
+                <!-- Collab Sale (NEXA) 14% -->
+                <circle cx="130" cy="130" r="96" fill="none" stroke="#123B70" stroke-width="28" stroke-dasharray="84.4 603.2" stroke-dashoffset="-301.6" transform="rotate(-90 130 130)"></circle>
+                <!-- Treasury / Reserve 12.5% -->
+                <circle cx="130" cy="130" r="96" fill="none" stroke="#005BC0" stroke-width="28" stroke-dasharray="75.4 603.2" stroke-dashoffset="-386.0" transform="rotate(-90 130 130)"></circle>
+                <!-- Private Sale 8% -->
+                <circle cx="130" cy="130" r="96" fill="none" stroke="#4B8EFF" stroke-width="28" stroke-dasharray="48.3 603.2" stroke-dashoffset="-461.4" transform="rotate(-90 130 130)"></circle>
+                <!-- Public Sale / IDO 8% -->
+                <circle cx="130" cy="130" r="96" fill="none" stroke="#80ABFF" stroke-width="28" stroke-dasharray="48.3 603.2" stroke-dashoffset="-509.7" transform="rotate(-90 130 130)"></circle>
+                <!-- Partnerships / Marketing 7.5% -->
+                <circle cx="130" cy="130" r="96" fill="none" stroke="#3B4662" stroke-width="28" stroke-dasharray="45.2 603.2" stroke-dashoffset="-558.0" transform="rotate(-90 130 130)"></circle>
+                <text x="130" y="124" text-anchor="middle" fill="#F5F8FF" font-family="Alata" font-size="22">1.0B</text>
+                <text x="130" y="146" text-anchor="middle" fill="#00B7FF" font-family="Source Code Pro" font-size="11">$VEST SUPPLY</text>
+              </svg>
+              <div class="w-full border-t border-outline-variant pt-gutter-md flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">ALLOCATION SUM</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-neon-blue tabular-nums">100.0% VERIFIED</span>
+              </div>
+            </div>
+
+            <!-- Right: Allocation & Vesting Table -->
+            <div class="col-span-7">
+              <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full border border-outline-variant rounded-sm bg-surface overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-outline-variant bg-surface-container">
+                      <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue uppercase">Category</span></th>
+                      <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue uppercase">Share</span></th>
+                      <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue uppercase">Vesting Schedule</span></th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant">
+                    <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Foundation / Community</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-neon-blue tabular-nums">35.0%</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Gradual release by roadmap milestones</span></td>
+                    </tr>
+                    <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Founding Team</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">15.0%</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Two-year lock, followed by a two-year release period</span></td>
+                    </tr>
+                    <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Collab Sale (NEXA)</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">14.0%</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Gradual release by milestones</span></td>
+                    </tr>
+                    <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Treasury / Reserve</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">12.5%</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Two-year lock, followed by release over the next two years</span></td>
+                    </tr>
+                    <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Private Sale</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">8.0%</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">20% at TGE, remaining 80% over six months</span></td>
+                    </tr>
+                    <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Public Sale / IDO</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">8.0%</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">100% unlocked at TGE</span></td>
+                    </tr>
+                    <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Partnerships / Marketing</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">7.5%</span></td>
+                      <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Gradual release by milestones</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. TECHNOLOGY & PROOF OF OWNERSHIP — EXPLODED 5-LAYER STACK -->
+      <section id="technology" class="py-section-lg border-b border-outline-variant bg-surface blueprint-grid">
+        <div class="max-w-7xl mx-auto px-gutter-xl grid grid-cols-12 gap-gutter-xl items-start">
+          <div class="col-span-5 flex flex-col gap-gutter-md">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-neon-blue uppercase">06 // CONCEPTUAL ARCHITECTURE</span>
+            <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface">
+              PROOF OF OWNERSHIP STACK.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+              An exploded architectural model illustrating how physical properties connect to digital ownership records and user-facing interfaces.
+            </p>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">
+              CONCEPTUAL LAYERS ONLY — TECHNICAL SPECIFICATIONS PENDING CONFIRMATION.
+            </p>
+          </div>
+
+          <div class="col-span-7 flex flex-col gap-gutter-sm">
+            <div class="p-gutter-lg bg-surface-container-low border border-outline-variant hover:border-neon-blue rounded-sm flex items-center justify-between transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue">LAYER 05 // INTERFACE</span>
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">User Interaction</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant max-w-xs text-right">VEST Wallet, Card &amp; Marketplace discovery</span>
+            </div>
+            <div class="p-gutter-lg bg-surface-container border border-outline-variant hover:border-neon-blue rounded-sm flex items-center justify-between transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue">LAYER 04 // PROTOCOL</span>
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Blockchain Infrastructure</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant max-w-xs text-right">Immutable settlement &amp; verifiable state ledger</span>
+            </div>
+            <div class="p-gutter-lg bg-surface-container-low border border-outline-variant hover:border-neon-blue rounded-sm flex items-center justify-between transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue">LAYER 03 // ATTESTATION</span>
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Ownership Records</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant max-w-xs text-right">Structured Proof of Ownership documentation</span>
+            </div>
+            <div class="p-gutter-lg bg-surface-container border border-outline-variant hover:border-neon-blue rounded-sm flex items-center justify-between transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue">LAYER 02 // DIGITAL TWIN</span>
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Digital Representation</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant max-w-xs text-right">Architectural metadata &amp; asset indexing</span>
+            </div>
+            <div class="p-gutter-lg bg-surface-container-high border border-neon-blue/60 rounded-sm flex items-center justify-between">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue">LAYER 01 // FOUNDATION</span>
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Real-World Property</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface max-w-xs text-right">Physical real-estate structure &amp; legal title</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08. ROADMAP — Q4 2025 THROUGH Q4 2027 -->
+      <section id="roadmap" class="py-section-lg border-b border-outline-variant bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex items-end justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-neon-blue uppercase">07 // CONSTRUCTION PROGRESSION</span>
+              <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface">
+                ARCHITECTURAL ROADMAP.
+              </h2>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Q4 2025 — Q4 2027 // STATUS LABELS EDITABLE BY TEAM</span>
+          </div>
+
+          <!-- Vertical / Diagonal Structural Progression -->
+          <div class="flex flex-col gap-gutter-md border-l-2 border-electric-blue pl-gutter-xl">
+            <div class="bg-surface border border-outline-variant rounded-sm p-gutter-lg grid grid-cols-12 gap-gutter-md items-center">
+              <div class="col-span-3">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-neon-blue">PHASE 01 // Q4 2025</span>
+              </div>
+              <div class="col-span-6">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Foundation &amp; Architectural Blueprint</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Core project architecture, ecosystem design, and initial community formation.</p>
+              </div>
+              <div class="col-span-3 flex justify-end">
+                <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-sm border border-outline bg-surface-container font-mono text-mono-sm text-on-surface">Pending Confirmation</span>
+              </div>
+            </div>
+
+            <div class="bg-surface border border-outline-variant rounded-sm p-gutter-lg grid grid-cols-12 gap-gutter-md items-center">
+              <div class="col-span-3">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-neon-blue">PHASE 02 // 2026</span>
+              </div>
+              <div class="col-span-6">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Ecosystem &amp; Token Infrastructure</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">$VEST utility framework, Collab &amp; Private/Public distribution phases, and Proof of Ownership prototyping.</p>
+              </div>
+              <div class="col-span-3 flex justify-end">
+                <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-sm border border-neon-blue bg-primary-container font-mono text-mono-sm text-on-primary-container">In Progress</span>
+              </div>
+            </div>
+
+            <div class="bg-surface border border-outline-variant rounded-sm p-gutter-lg grid grid-cols-12 gap-gutter-md items-center">
+              <div class="col-span-3">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-neon-blue">PHASE 03 // 2027</span>
+              </div>
+              <div class="col-span-6">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Marketplace, Wallet &amp; Card Rollout</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Progressive activation of the VEST property marketplace, VEST Wallet, and VEST Card pathways through Q4 2027.</p>
+              </div>
+              <div class="col-span-3 flex justify-end">
+                <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-sm border border-outline-variant bg-surface-container-low font-mono text-mono-sm text-on-surface-variant">Upcoming</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09. TEAM — ARCHITECTURAL EDITORIAL EXHIBITION -->
+      <section id="team" class="py-section-lg border-b border-outline-variant bg-surface">
+        <div class="max-w-7xl mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-neon-blue uppercase">08 // LEADERSHIP EXHIBITION</span>
+            <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface">
+              THE ARCHITECTS BEHIND VEST.
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Approved team names, roles, and official portraits will be populated directly from the verified project documentation.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-12 gap-gutter-xl">
+            <article class="col-span-4 bg-surface-container-low border border-outline-variant rounded-sm overflow-hidden flex flex-col">
+              <div class="h-64 bg-surface-container border-b border-outline-variant flex flex-col items-center justify-center gap-gutter-sm p-gutter-lg">
+                <span class="material-symbols-outlined text-display-lg text-outline" aria-hidden="true">person_outline</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">APPROVED PORTRAIT PENDING</span>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue">ROLE // FOUNDING LEADERSHIP</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">[Team Member 01 — Pending Docs]</h3>
+              </div>
+            </article>
+
+            <article class="col-span-4 bg-surface-container-low border border-outline-variant rounded-sm overflow-hidden flex flex-col mt-gutter-xl">
+              <div class="h-64 bg-surface-container border-b border-outline-variant flex flex-col items-center justify-center gap-gutter-sm p-gutter-lg">
+                <span class="material-symbols-outlined text-display-lg text-outline" aria-hidden="true">person_outline</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">APPROVED PORTRAIT PENDING</span>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue">ROLE // ARCHITECTURE &amp; RWA</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">[Team Member 02 — Pending Docs]</h3>
+              </div>
+            </article>
+
+            <article class="col-span-4 bg-surface-container-low border border-outline-variant rounded-sm overflow-hidden flex flex-col">
+              <div class="h-64 bg-surface-container border-b border-outline-variant flex flex-col items-center justify-center gap-gutter-sm p-gutter-lg">
+                <span class="material-symbols-outlined text-display-lg text-outline" aria-hidden="true">person_outline</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">APPROVED PORTRAIT PENDING</span>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue">ROLE // BLOCKCHAIN ENGINEERING</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">[Team Member 03 — Pending Docs]</h3>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. FAQ SECTION -->
+      <section id="faq" class="py-section-lg border-b border-outline-variant bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-xl grid grid-cols-12 gap-gutter-xl items-start">
+          <div class="col-span-4 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-neon-blue uppercase">09 // CLARITY &amp; GOVERNANCE</span>
+            <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface">
+              FREQUENTLY ASKED.
+            </h2>
+          </div>
+
+          <div class="col-span-8">
+            <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col gap-gutter-sm">
+              <details name="vest-faq" open class="group bg-surface border border-outline-variant open:border-neon-blue rounded-sm transition-colors duration-state-change">
+                <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-blue">
+                  <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface group-hover:text-neon-blue transition-colors duration-state-change">What is VEST (Vinci&#39;s Estate)?</span>
+                  <span class="material-symbols-outlined text-neon-blue text-body-lg transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+                </summary>
+                <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs border-t border-outline-variant">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    VEST (Vinci&#39;s Estate) is a Web3 real-estate and Real-World Asset (RWA) project built to connect traditional physical property ownership with blockchain-based digital ownership infrastructure.
+                  </p>
+                </div>
+              </details>
+
+              <details name="vest-faq" class="group bg-surface border border-outline-variant open:border-neon-blue rounded-sm transition-colors duration-state-change">
+                <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-blue">
+                  <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface group-hover:text-neon-blue transition-colors duration-state-change">What components make up the VEST Ecosystem?</span>
+                  <span class="material-symbols-outlined text-neon-blue text-body-lg transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+                </summary>
+                <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs border-t border-outline-variant">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    The documented ecosystem comprises five core pillars: the $VEST Utility Token, $VEST Stable, Proof of Ownership, the VEST Wallet, and the VEST Card.
+                  </p>
+                </div>
+              </details>
+
+              <details name="vest-faq" class="group bg-surface border border-outline-variant open:border-neon-blue rounded-sm transition-colors duration-state-change">
+                <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-blue">
+                  <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface group-hover:text-neon-blue transition-colors duration-state-change">Are the marketplace properties live investment offerings?</span>
+                  <span class="material-symbols-outlined text-neon-blue text-body-lg transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+                </summary>
+                <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs border-t border-outline-variant">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    No. All property visuals shown in the marketplace preview are illustrative architectural concepts designed to communicate the future discovery experience.
+                  </p>
+                </div>
+              </details>
+
+              <details name="vest-faq" class="group bg-surface border border-outline-variant open:border-neon-blue rounded-sm transition-colors duration-state-change">
+                <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-blue">
+                  <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface group-hover:text-neon-blue transition-colors duration-state-change">How is the 1,000,000,000 $VEST supply allocated?</span>
+                  <span class="material-symbols-outlined text-neon-blue text-body-lg transition-transform duration-state-change group-open:rotate-45" aria-hidden="true">add</span>
+                </summary>
+                <div class="px-gutter-lg pb-gutter-lg pt-gutter-xs border-t border-outline-variant">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    Supply is distributed across Foundation / Community (35%), Founding Team (15%), Collab Sale NEXA (14%), Treasury / Reserve (12.5%), Private Sale (8%), Public Sale / IDO (8%), and Partnerships / Marketing (7.5%).
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. CONTACT SECTION — FINAL ARCHITECTURAL CHAMBER -->
+      <section id="contact" class="py-section-lg border-b border-outline-variant bg-surface blueprint-grid">
+        <div class="max-w-7xl mx-auto px-gutter-xl grid grid-cols-12 gap-gutter-xl items-start">
+          <div class="col-span-5 flex flex-col gap-gutter-lg">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-neon-blue uppercase">10 // FINAL CHAMBER</span>
+            <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface text-balance">
+              BUILD THE FUTURE WITH VEST.
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Connect with the Vinci&#39;s Estate team for institutional inquiries, architectural collaborations, and ecosystem communications.
+            </p>
+            <div class="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-lg">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue">CONFIGURABLE CONTACT PLACEHOLDERS</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Official Email: [Pending Verified Domain]</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Official Channels: [X / Discord / Telegram — Pending URLs]</span>
+            </div>
+          </div>
+
+          <div class="col-span-7 bg-surface-container-low border border-outline-variant rounded-sm p-gutter-xl">
+            <form id="contact-form" class="flex flex-col gap-gutter-lg">
+              <div class="grid grid-cols-2 gap-gutter-lg">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-mono text-label-md text-on-surface-variant uppercase">Full Name</span>
+                  <input type="text" required placeholder="Enter your full name" class="w-full px-gutter-md py-gutter-md rounded-sm bg-surface text-on-surface placeholder-muted-blue-grey border border-outline-variant focus:border-neon-blue focus:ring-1 focus:ring-neon-blue focus:outline-none">
+                </label>
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-mono text-label-md text-on-surface-variant uppercase">Email Address</span>
+                  <input type="email" required placeholder="name@organization.com" class="w-full px-gutter-md py-gutter-md rounded-sm bg-surface text-on-surface placeholder-muted-blue-grey border border-outline-variant focus:border-neon-blue focus:ring-1 focus:ring-neon-blue focus:outline-none">
+                </label>
+              </div>
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-mono text-label-md text-on-surface-variant uppercase">Subject</span>
+                <input type="text" required placeholder="Partnership, Ecosystem, or General Inquiry" class="w-full px-gutter-md py-gutter-md rounded-sm bg-surface text-on-surface placeholder-muted-blue-grey border border-outline-variant focus:border-neon-blue focus:ring-1 focus:ring-neon-blue focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-mono text-label-md text-on-surface-variant uppercase">Message</span>
+                <textarea rows="4" required placeholder="Outline your inquiry..." class="w-full px-gutter-md py-gutter-md rounded-sm bg-surface text-on-surface placeholder-muted-blue-grey border border-outline-variant focus:border-neon-blue focus:ring-1 focus:ring-neon-blue focus:outline-none"></textarea>
+              </label>
+              <div class="flex items-center justify-between gap-gutter-md">
+                <span id="form-status" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">INTERFACE PREVIEW // BACKEND INTEGRATION PENDING</span>
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-sm bg-primary text-on-primary border border-electric-blue hover:bg-electric-blue transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-wider">Send Inquiry</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 12. FOOTER -->
+    <footer class="bg-surface-container-low pt-section-sm pb-gutter-xl border-t border-outline-variant overflow-hidden">
+      <div class="max-w-7xl mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-12 gap-gutter-xl">
+          <div class="col-span-5 flex flex-col gap-gutter-md">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-widest">VEST // VINCI&#39;S ESTATE</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant max-w-sm">
+              Connecting traditional real-world property ownership with transparent blockchain infrastructure.
+            </p>
+          </div>
+          <div class="col-span-2 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue uppercase">Navigation</span>
+            <a href="#about" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface"><span data-design-text-token="body-sm">About</span></a>
+            <a href="#marketplace" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface"><span data-design-text-token="body-sm">Marketplace</span></a>
+            <a href="#tokenomics" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface"><span data-design-text-token="body-sm">Tokenomics</span></a>
+            <a href="#roadmap" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface"><span data-design-text-token="body-sm">Roadmap</span></a>
+          </div>
+          <div class="col-span-2 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue uppercase">Ecosystem</span>
+            <a href="#ecosystem" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface"><span data-design-text-token="body-sm">$VEST Token</span></a>
+            <a href="#ecosystem" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface"><span data-design-text-token="body-sm">$VEST Stable</span></a>
+            <a href="#ecosystem" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface"><span data-design-text-token="body-sm">Proof of Ownership</span></a>
+            <a href="#ecosystem" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface"><span data-design-text-token="body-sm">Wallet &amp; Card</span></a>
+          </div>
+          <div class="col-span-3 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-neon-blue uppercase">Placeholders</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">[Official Socials — Configurable]</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">[Legal &amp; Terms — Configurable]</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">[Privacy Policy — Configurable]</span>
+          </div>
+        </div>
+
+        <div class="border-t border-outline-variant pt-gutter-lg flex items-center justify-between">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">© 2026 VEST (VINCI&#39;S ESTATE). ALL RIGHTS RESERVED.</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">THE ARCHITECTURE OF OWNERSHIP</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // Hero Assembly State Toggle
+      const btnFrag = document.getElementById('btn-fragmented');
+      const btnAssem = document.getElementById('btn-assembled');
+      const heroImg = document.getElementById('hero-structure-img');
+      const badge = document.getElementById('assembly-badge');
+      const desc = document.getElementById('assembly-desc');
+
+      if (btnFrag && btnAssem) {
+        btnFrag.addEventListener('click', () => {
+          heroImg.style.transform = 'scale(1.06)';
+          badge.textContent = 'STATE 01/02';
+          desc.textContent = 'Initial state: structural floors suspended at separate depths prior to architectural alignment.';
+          btnFrag.classList.add('border-neon-blue', 'bg-primary-container', 'text-on-primary-container');
+          btnAssem.classList.remove('border-neon-blue', 'bg-primary-container', 'text-on-primary-container');
+        });
+        btnAssem.addEventListener('click', () => {
+          heroImg.style.transform = 'scale(1)';
+          badge.textContent = 'STATE 02/02';
+          desc.textContent = 'Structural frames locked. Reflective glass planes aligned with neon-blue telemetry lines across the unified monolith.';
+          btnAssem.classList.add('border-neon-blue', 'bg-primary-container', 'text-on-primary-container');
+          btnFrag.classList.remove('border-neon-blue', 'bg-primary-container', 'text-on-primary-container');
+        });
+      }
+
+      // Problem & Solution State Switcher
+      const stateABtn = document.getElementById('state-a-btn');
+      const stateBBtn = document.getElementById('state-b-btn');
+      const panelA = document.getElementById('panel-state-a');
+      const panelB = document.getElementById('panel-state-b');
+      if (stateABtn && stateBBtn) {
+        stateABtn.addEventListener('click', () => {
+          panelA.classList.add('border-neon-blue');
+          panelB.classList.remove('border-neon-blue');
+          stateABtn.classList.add('bg-surface-container', 'text-on-surface', 'border', 'border-outline');
+          stateBBtn.classList.remove('bg-surface-container', 'text-on-surface', 'border', 'border-outline');
+        });
+        stateBBtn.addEventListener('click', () => {
+          panelB.classList.add('border-neon-blue');
+          panelA.classList.remove('border-neon-blue');
+          stateBBtn.classList.add('bg-surface-container', 'text-on-surface', 'border', 'border-outline');
+          stateABtn.classList.remove('bg-surface-container', 'text-on-surface', 'border', 'border-outline');
+        });
+      }
+
+      // 5-Chamber Ecosystem Switcher
+      const chambers = [
+        {
+          tag: 'CHAMBER 01 // UTILITY TOKEN',
+          title: '$VEST — Utility Token',
+          copy: 'The core utility asset of the Vinci\'s Estate ecosystem, engineered to coordinate governance participation, platform access, and ecosystem incentives across the VEST architecture.',
+          m1: 'TOTAL SUPPLY: 1,000,000,000 $VEST',
+          m2: 'ROLE: ECOSYSTEM UTILITY'
+        },
+        {
+          tag: 'CHAMBER 02 // STABILITY LAYER',
+          title: '$VEST Stable',
+          copy: 'A dedicated stability-oriented unit within the VEST ecosystem architecture designed to support predictable property-related settlement and ecosystem accounting.',
+          m1: 'STATUS: ECOSYSTEM COMPONENT',
+          m2: 'ROLE: SETTLEMENT UNIT'
+        },
+        {
+          tag: 'CHAMBER 03 // VERIFICATION',
+          title: 'Proof of Ownership',
+          copy: 'The conceptual verification layer linking physical real-estate documentation with immutable on-chain ownership records for transparent provenance.',
+          m1: 'LAYER: RECORD ATTESTATION',
+          m2: 'ROLE: VERIFIABLE OWNERSHIP'
+        },
+        {
+          tag: 'CHAMBER 04 // DIGITAL CUSTODY',
+          title: 'VEST Wallet',
+          copy: 'A purpose-built digital custody interface for managing $VEST ecosystem assets, viewing Proof of Ownership records, and interacting with the VEST platform.',
+          m1: 'INTERFACE: ASSET & RECORD HUB',
+          m2: 'ROLE: PARTICIPANT CUSTODY'
+        },
+        {
+          tag: 'CHAMBER 05 // REAL-WORLD BRIDGE',
+          title: 'VEST Card',
+          copy: 'Connects digital ecosystem balances with everyday real-world spending pathways, completing the bridge between digital property participation and daily utility.',
+          m1: 'PATHWAY: REAL-WORLD UTILITY',
+          m2: 'ROLE: PAYMENT INTERFACE'
+        }
+      ];
+
+      let currentEco = 0;
+      const ecoTabs = document.querySelectorAll('.eco-tab');
+      const ecoTag = document.getElementById('eco-tag');
+      const ecoTitle = document.getElementById('eco-title');
+      const ecoCopy = document.getElementById('eco-copy');
+      const ecoM1 = document.getElementById('eco-meta-1');
+      const ecoM2 = document.getElementById('eco-meta-2');
+
+      function setChamber(idx) {
+        currentEco = (idx + chambers.length) % chambers.length;
+        const c = chambers[currentEco];
+        ecoTag.textContent = c.tag;
+        ecoTitle.textContent = c.title;
+        ecoCopy.textContent = c.copy;
+        ecoM1.textContent = c.m1;
+        ecoM2.textContent = c.m2;
+        ecoTabs.forEach((tab, i) => {
+          const active = i === currentEco;
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+          tab.classList.toggle('border-neon-blue', active);
+          tab.classList.toggle('bg-surface-container', active);
+          tab.classList.toggle('border-outline-variant', !active);
+          tab.classList.toggle('bg-surface', !active);
+        });
+      }
+
+      ecoTabs.forEach((tab) => {
+        tab.addEventListener('click', () => setChamber(Number(tab.dataset.ecoIndex)));
+      });
+      document.getElementById('eco-prev')?.addEventListener('click', () => setChamber(currentEco - 1));
+      document.getElementById('eco-next')?.addEventListener('click', () => setChamber(currentEco + 1));
+
+      // Contact form preview feedback
+      const form = document.getElementById('contact-form');
+      const status = document.getElementById('form-status');
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        status.textContent = 'PREVIEW RECORDED — BACKEND DELIVERY WILL ACTIVATE UPON LAUNCH.';
+        status.classList.add('text-neon-blue');
+      });
+    })();
+  </script>
+
+
+</body></html>
