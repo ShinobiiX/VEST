@@ -41,27 +41,6 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('popstate', sync);
   }, []);
 
-  // Reveal landing page chapters as they enter the viewport.
-  useEffect(() => {
-    const sections = document.querySelectorAll<HTMLElement>('main section');
-    if (profile.reducedMotion || !('IntersectionObserver' in window)) {
-      sections.forEach((section) => section.classList.add('section-revealed'));
-      return;
-    }
-
-    sections.forEach((section) => section.classList.add('section-reveal'));
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('section-revealed');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, [route.page, profile.reducedMotion]);
-
   // Scroll to top smoothly on marketplace route changes
   useEffect(() => {
     if (route.page === 'home' && route.hash) {

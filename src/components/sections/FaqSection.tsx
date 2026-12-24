@@ -7,7 +7,6 @@ import {
   Building2,
   Coins,
   Compass,
-  FileCheck2,
   Layers,
   Plus,
   ShieldCheck,
@@ -62,7 +61,6 @@ export const FaqSection: React.FC<{ onNavigate: (href: string) => void }> = ({
   const safeIdx = activeIdx >= 0 ? activeIdx : 0;
   const current = FAQ_ITEMS[safeIdx];
   const meta = FAQ_META[safeIdx] ?? FAQ_META[0];
-  const ActiveIcon = meta.icon;
 
   const step = (dir: -1 | 1) => {
     setActiveIdx((prev) => {
@@ -155,7 +153,6 @@ export const FaqSection: React.FC<{ onNavigate: (href: string) => void }> = ({
           {/* Quick Category Jump Bar */}
           <div className="flex flex-wrap items-center gap-2">
             {FAQ_META.map((itemMeta, idx) => {
-              const Icon = itemMeta.icon;
               const isActive = idx === safeIdx;
               return (
                 <button
@@ -168,7 +165,6 @@ export const FaqSection: React.FC<{ onNavigate: (href: string) => void }> = ({
                       : 'border-rule bg-void/65 text-muted-text hover:border-rule-strong hover:text-ice-white'
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-neon-blue' : 'text-ice-blue/60'}`} />
                   <span>{itemMeta.category}</span>
                 </button>
               );
@@ -212,16 +208,12 @@ export const FaqSection: React.FC<{ onNavigate: (href: string) => void }> = ({
               {/* Top Telemetry Bar */}
               <div className="relative z-10 flex items-center justify-between gap-4 border-b border-rule pb-5">
                 <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.18em] uppercase">
-                  <span className="w-8 h-8 rounded-xl bg-electric-blue/20 border border-neon-blue/50 flex items-center justify-center text-neon-blue">
-                    <ActiveIcon className="w-4 h-4" />
-                  </span>
                   <span className="text-neon-blue">
                     Query // {meta.index} · {meta.category}
                   </span>
                 </div>
 
                 <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-rule-strong bg-void/70 font-mono text-[9.5px] tracking-[0.16em] text-ice-blue uppercase">
-                  <FileCheck2 className="w-3.5 h-3.5 text-neon-blue" />
                   Source: Project Docs
                 </span>
               </div>
@@ -272,7 +264,6 @@ export const FaqSection: React.FC<{ onNavigate: (href: string) => void }> = ({
           <div className="grid grid-cols-5 gap-3">
             {FAQ_ITEMS.map((item, idx) => {
               const itemMeta = FAQ_META[idx] ?? FAQ_META[0];
-              const Icon = itemMeta.icon;
               const isActive = idx === safeIdx;
               return (
                 <button
@@ -309,11 +300,6 @@ export const FaqSection: React.FC<{ onNavigate: (href: string) => void }> = ({
                       >
                         Q{itemMeta.index}
                       </span>
-                      <Icon
-                        className={`w-3.5 h-3.5 ${
-                          isActive ? 'text-neon-blue' : 'text-ice-blue/50'
-                        }`}
-                      />
                     </div>
 
                     <span

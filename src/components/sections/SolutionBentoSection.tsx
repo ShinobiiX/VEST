@@ -16,6 +16,7 @@ interface BentoShellProps {
   className?: string;
   featured?: boolean;
   stackIndex?: number;
+  spotlight?: boolean;
   children: React.ReactNode;
 }
 
@@ -23,6 +24,7 @@ const BentoShell: React.FC<BentoShellProps> = ({
   className = '',
   featured = false,
   stackIndex = 0,
+  spotlight = true,
   children,
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -62,14 +64,16 @@ const BentoShell: React.FC<BentoShellProps> = ({
         }`}
       >
         {/* Cursor-tracking sapphire spotlight */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-          style={{
-            background:
-              'radial-gradient(420px circle at var(--mx, 50%) var(--my, 35%), rgba(0, 184, 255, 0.16), transparent 62%)',
-          }}
-        />
+        {spotlight && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            style={{
+              background:
+                'radial-gradient(420px circle at var(--mx, 50%) var(--my, 35%), rgba(0, 184, 255, 0.16), transparent 62%)',
+            }}
+          />
+        )}
         {/* Recessed subtle hairline frame */}
         <div
           aria-hidden="true"
@@ -187,7 +191,6 @@ export const SolutionBentoSection: React.FC<{ reducedMotion: boolean }> = ({
             <div className="inline-flex items-center gap-2.5 font-mono text-[10px] tracking-[0.16em] text-ice-blue uppercase min-h-[16px]">
               {scanLabel && (
                 <>
-                  <span className="w-1.5 h-1.5 rounded-full bg-neon-blue shadow-[0_0_10px_rgba(0,184,255,1)]" />
                   <span>{scanLabel}</span>
                 </>
               )}

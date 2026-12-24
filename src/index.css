@@ -181,16 +181,6 @@ html.lenis body {
   outline-offset: 2px;
 }
 
-.section-reveal {
-  opacity: 0;
-  transform: translate3d(0, 28px, 0);
-  transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1), transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.section-reveal.section-revealed {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
 
 @media (prefers-reduced-motion: reduce) {
   *,

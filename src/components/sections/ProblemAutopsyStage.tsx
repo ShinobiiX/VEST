@@ -800,7 +800,7 @@ export const ProblemAutopsyStage: React.FC<{ reducedMotion: boolean }> = ({
                   rotateY: reducedMotion ? -14 : orbitRotateY,
                   transformStyle: 'preserve-3d',
                 }}
-                className="relative w-[300px] sm:w-[400px] lg:w-[470px] h-[205px] sm:h-[250px] lg:h-[290px]"
+                className="relative w-[260px] sm:w-[360px] lg:w-[470px] h-[178px] sm:h-[230px] lg:h-[290px]"
               >
                 {PROBLEM_POINTS.map((p, idx) => {
                   const spec = SLAB_SPECS[idx];
